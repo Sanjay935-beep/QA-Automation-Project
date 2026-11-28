@@ -1,0 +1,37 @@
+{
+	"id": "78b4081c-6d9b-4bc2-969f-4318ee43c081",
+	"name": "ReqRes Testing Environment",
+	"values": [
+		{
+			"key": "baseUrl",
+			"value": "https://reqres.in",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "apiKey",
+			"value": "reqres-free-v1",
+			"type": "secret",
+			"enabled": true
+		},
+		{
+			"key": "firstUserId",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "createdUserId",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "authToken",
+			"value": "",
+			"type": "secret",
+			"enabled": true
+		}
+	],
+	"_postman_variable_scope": "environment"
+}

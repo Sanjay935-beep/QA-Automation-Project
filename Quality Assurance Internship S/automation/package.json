@@ -1,0 +1,32 @@
+{
+  "name": "automation-exercise-playwright-framework",
+  "version": "1.0.0",
+  "description": "Comprehensive Playwright End-to-End and API Test Automation Framework for Automation Exercise and ReqRes",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test ui-tests",
+    "test:api": "playwright test api-tests",
+    "test:hybrid": "playwright test hybrid-tests",
+    "test:headed": "playwright test --headed",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "report": "playwright show-report"
+  },
+  "keywords": [
+    "playwright",
+    "test-automation",
+    "pom",
+    "e2e",
+    "api-testing",
+    "qa"
+  ],
+  "author": "QA Engineering Team",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.1",
+    "typescript": "^5.7.2"
+  }
+}
