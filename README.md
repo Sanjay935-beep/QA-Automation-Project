@@ -9,7 +9,7 @@
 ---
 
 ## 1. Project Overview
-This repository contains the complete, production-grade submission for the **Software Quality Assurance and Test Automation Final Course Completion Project**. The project adheres strictly to the modular separation required by the curriculum, isolating QA documentation, Postman collections, JMeter performance test plans, and the Playwright automated testing framework into dedicated directories.
+This repository contains the complete submission for the **Software Quality Assurance and Test Automation Final Course Completion Project**. The project separates QA documentation, Postman collections, JMeter performance test plans, and the Playwright automated testing framework into dedicated directories.
 
 ---
 
@@ -18,40 +18,59 @@ This repository contains the complete, production-grade submission for the **Sof
 ```text
 ├── documentation/                # Manual QA Planning, Design & Execution Documents
 │   ├── test-plan/
-│   │   └── test-plan.md          # Complete 13-point IEEE 829 compliant Test Plan
+│   │   └── test-plan.md          # Test Plan
 │   ├── test-scenarios/
-│   │   └── test-scenarios.md     # 32 Functional, Negative, Boundary & Validation Scenarios
+│   │   └── test-scenarios.md     # Functional, Negative, Boundary & Validation Scenarios
 │   ├── test-cases/
-│   │   └── test-cases.md         # Detailed step-by-step test cases with preconditions & test data
+│   │   └── test-cases.md         # Step-by-step test cases with preconditions & test data
 │   ├── rtm/
-│   │   └── rtm.md                # 100% Requirement Traceability Matrix
+│   │   └── rtm.md                # Requirement Traceability Matrix
 │   ├── bug-reports/
-│   │   └── bug-reports.md        # Formal Defect Reports (Severity, Priority, Steps to Reproduce)
+│   │   └── bug-reports.md        # Defect Reports (Severity, Priority, Steps to Reproduce)
 │   └── execution-reports/
 │       └── execution-report.md   # Manual Test Execution Metrics & Summary Report
 │
+├── Test Planning/Test Planning/  # Word/Excel versions of the manual QA documents
+│   ├── Test_Plan.docx
+│   ├── Test_Scenarios.docx
+│   ├── Test_Cases_Formatted_Template_Style.docx
+│   ├── Automation_Exercise_RTM_Template_Aligned.xlsx
+│   ├── Bug_Reports.docx
+│   └── Test_Execution_Report.docx
+│
 ├── postman/                      # API Testing Suite (ReqRes)
-│   ├── ReqRes_API_Collection.json# Postman Collection v2.1 (CRUD, Auth, Negative Scenarios)
-│   ├── ReqRes_Environment.json   # Environment variables configuration
-│   ├── api-test-scenarios.md     # Documented API test scenarios
-│   └── api-test-report.md        # Automated execution report with status codes & assertions
+│   ├── ReqRes_API_Collection.json
+│   ├── ReqRes_Environment.json
+│   ├── api-test-scenarios.md
+│   └── api-test-report.md
+│
+├── Postman Collection/postman/   # Postman export files, report and evidence
+│   ├── ReqRes - user-crud-api-4.postman_collection.json
+│   ├── ReqRes - user-crud-api-4 Environment.postman_environment.json
+│   ├── API Test Execution Report ReqRes Service.docx
+│   └── evidence 1-3.jpeg
 │
 ├── jmeter/                       # Performance & Load Testing Suite (ReqRes)
-│   ├── reqres-performance-test.jmx# Apache JMeter Test Plan XML (10 VUsers, Ramp-up, SLA assertions)
-│   ├── performance-test-results.csv# Sampled metric logs (latencies, connect time, response codes)
-│   └── performance-test-report.md# Formal Performance Test Report (Throughput, P90/P95 latency, conclusion)
+│   ├── reqres-performance-test.jmx
+│   ├── performance-test-results.csv
+│   └── performance-test-report.md
+│
+├── Jmeter Collection/Jmeter/     # JMeter test plan, report and evidence
+│   ├── ReqRes_Performance_Test.jmx
+│   ├── Performance & Load Test Report ReqRes Service.docx
+│   └── ev 1.jpeg, ev2.jpeg
 │
 ├── automation/                   # End-to-End & API Test Automation Framework
 │   ├── pages/                    # Page Object Model (POM) Classes
-│   │   ├── BasePage.ts           # Navigation, ad network interception, common locators
-│   │   ├── HomePage.ts           # Hero carousel & newsletter subscription
-│   │   ├── AuthPage.ts           # Signup, registration, login & account deletion
-│   │   ├── ProductsPage.ts       # Catalog, search, product details, add to cart
-│   │   ├── CartPage.ts           # Cart table items, quantity verify, checkout modal
-│   │   ├── CheckoutPage.ts       # Address verification, payment form & order confirmation
-│   │   └── ContactUsPage.ts      # Contact form, file upload & JS alert handling
+│   │   ├── BasePage.ts
+│   │   ├── HomePage.ts
+│   │   ├── AuthPage.ts
+│   │   ├── ProductsPage.ts
+│   │   ├── CartPage.ts
+│   │   ├── CheckoutPage.ts
+│   │   └── ContactUsPage.ts
 │   ├── fixtures/
-│   │   └── testData.ts           # Centralized dynamic test data & user payloads
+│   │   └── testData.ts           # Centralized test data & user payloads
 │   ├── ui-tests/                 # UI Test Specs (POM)
 │   │   ├── 01_registration.spec.ts
 │   │   ├── 02_authentication.spec.ts
@@ -69,10 +88,14 @@ This repository contains the complete, production-grade submission for the **Sof
 │   ├── tsconfig.json             # TypeScript config
 │   └── README.md                 # Framework documentation
 │
+├── PLaywright_reports/playwright/ # Playwright execution report and HTML report screenshot
+│   ├── Playwright Test Execution Report.docx
+│   └── playwright-html-report-60-passed.png
+│
 ├── evidence/                     # Execution Reports & Evidence
 │   ├── screenshots/              # Failure captures & visual test evidence
 │   └── reports/
-│       └── automation-execution-report.md # Consolidated automated execution report
+│       └── automation-execution-report.md
 │
 ├── FINAL_SUBMISSION.md           # Course-required final submission sheet
 └── README.md                     # Root project documentation
@@ -124,14 +147,13 @@ jmeter -n -t jmeter/reqres-performance-test.jmx -l jmeter/performance-test-resul
 ---
 
 ## 4. Evaluation Criteria Mapping (100% Total)
-| Evaluation Area | Weight | Project Deliverable Location | Status |
-| :--- | :--- | :--- | :--- |
-| **Application Understanding & Test Plan** | 10% | `documentation/test-plan/test-plan.md` | Complete |
-| **Test Scenarios & Test Cases** | 15% | `documentation/test-scenarios/` & `documentation/test-cases/` | Complete |
-| **Manual Execution & Bug Reporting** | 15% | `documentation/execution-reports/` & `documentation/bug-reports/` | Complete |
-| **API Testing using Postman** | 15% | `postman/ReqRes_API_Collection.json` & `postman/api-test-report.md` | Complete |
-| **Performance Testing using JMeter** | 10% | `jmeter/reqres-performance-test.jmx` & `jmeter/performance-test-report.md` | Complete |
-| **UI Automation** | 20% | `automation/ui-tests/` & `automation/pages/` | Complete |
-| **API Automation & Hybrid Testing** | 10% | `automation/api-tests/` & `automation/hybrid-tests/` | Complete |
-| **GitHub, Documentation & Presentation** | 5% | `README.md`, `FINAL_SUBMISSION.md`, git commit history | Complete |
-| **TOTAL** | **100%** | | **APPROVED** |
+| Evaluation Area | Weight | Project Deliverable Location |
+| :--- | :--- | :--- |
+| **Application Understanding & Test Plan** | 10% | `documentation/test-plan/test-plan.md`, `Test Planning/Test Planning/Test_Plan.docx` |
+| **Test Scenarios & Test Cases** | 15% | `documentation/test-scenarios/` & `documentation/test-cases/` |
+| **Manual Execution & Bug Reporting** | 15% | `documentation/execution-reports/` & `documentation/bug-reports/` |
+| **API Testing using Postman** | 15% | `postman/ReqRes_API_Collection.json` & `postman/api-test-report.md` |
+| **Performance Testing using JMeter** | 10% | `jmeter/reqres-performance-test.jmx` & `jmeter/performance-test-report.md` |
+| **UI Automation** | 20% | `automation/ui-tests/` & `automation/pages/` |
+| **API Automation & Hybrid Testing** | 10% | `automation/api-tests/` & `automation/hybrid-tests/` |
+| **GitHub, Documentation & Presentation** | 5% | `README.md`, `FINAL_SUBMISSION.md`, git commit history |
